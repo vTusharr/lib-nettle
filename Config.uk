@@ -1,2 +1,12 @@
-config LIBNETTLE
+menuconfig LIBNETTLE
 	bool "libnettle: Symmetric and one-way cryptographic library"
+	depends on ARCH_X86_64 || ARCH_ARM_64
+
+if LIBNETTLE
+config LIBNETTLE_HOGWEED
+	bool "libhogweed: Public-key cryptography (RSA, DSA, ECDSA, EdDSA)"
+	default n
+	help
+		Build libhogweed, the public-key part of Nettle. It uses the
+		mini-gmp bundled with Nettle.
+endif
